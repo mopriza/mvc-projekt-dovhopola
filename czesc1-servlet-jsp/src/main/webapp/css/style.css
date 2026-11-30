@@ -37,7 +37,7 @@ header nav a:hover {
 }
 
 main {
-    max-width: 720px;
+    max-width: 760px;
     margin: 36px auto;
     padding: 32px;
     background-color: #150c25;
@@ -53,6 +53,30 @@ h2 {
     padding-bottom: 10px;
 }
 
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 24px 0;
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #3b1764;
+}
+
+th {
+    color: #ff79c6;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+tr:hover td {
+    background-color: rgba(255, 42, 133, 0.08);
+}
+
 label {
     display: block;
     margin-top: 16px;
@@ -60,7 +84,7 @@ label {
     color: #e9d5ff;
 }
 
-input {
+input, select {
     display: block;
     margin-top: 6px;
     padding: 10px 14px;
@@ -75,7 +99,7 @@ input {
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-input:focus {
+input:focus, select:focus {
     outline: none;
     border-color: #ff2a85;
     box-shadow: 0 0 0 3px rgba(255, 42, 133, 0.3);
@@ -117,7 +141,6 @@ main a {
 main a:hover {
     text-decoration: underline;
 }
-
 
 footer {
     color: #9370db;

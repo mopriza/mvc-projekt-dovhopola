@@ -1,4 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ include file="/WEB-INF/views/fragments/header.jspf" %>
 
 <h2>Dodaj grę</h2>
@@ -9,9 +10,14 @@
     <span class="error">${errors.title}</span>
 
     <label>Producent / Studio
-        <input name="developer" value="${param.developer}">
+        <select name="studioId">
+            <option value="">-- wybierz studio --</option>
+            <c:forEach items="${studios}" var="s">
+                <option value="${s.id}" ${param.studioId == s.id ? 'selected' : ''}>${s.name}</option>
+            </c:forEach>
+        </select>
     </label>
-    <span class="error">${errors.developer}</span>
+    <span class="error">${errors.studioId}</span>
 
     <label>Rok wydania
         <input name="year" value="${param.year}">
@@ -20,7 +26,5 @@
 
     <button type="submit">Zapisz</button>
 </form>
-
-<p>Liczba błędów: ${empty errors ? 0 : errors.size()}</p>
 
 <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>

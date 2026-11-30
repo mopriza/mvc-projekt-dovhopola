@@ -10,10 +10,9 @@
 <header>
     <h1>Baza Gier Wideo</h1>
     <nav>
-        <a href="${pageContext.request.contextPath}/">Start</a>
+        <a href="${pageContext.request.contextPath}/index.jsp">Strona główna</a>
+        <a href="${pageContext.request.contextPath}/games">Lista gier</a>
         <a href="${pageContext.request.contextPath}/games/add">Dodaj grę</a>
-        <a href="${pageContext.request.contextPath}/info">Info</a>
-        <a href="${pageContext.request.contextPath}/lifecycle">Lifecycle</a>
     </nav>
 </header>
 <main>
