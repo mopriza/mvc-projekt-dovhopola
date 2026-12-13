@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Katalog gier – Spring Boot</title>
+</head>
+<body>
+<h1 th:text="${appName}">Nazwa aplikacji</h1>
+<p>Dziś jest <span th:text="${today}">data</span>.</p>
+<p th:if="${gamesCount > 0}">
+    W katalogu jest <span th:text="${gamesCount}">0</span> gier.
+</p>
+</body>
+</html>
