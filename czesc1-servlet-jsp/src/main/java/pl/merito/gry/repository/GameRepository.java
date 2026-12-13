@@ -35,4 +35,12 @@ public class GameRepository {
     public void deleteById(Long id) {
         games.remove(id);
     }
+
+    public List<Game> search(String query) {
+        String q = query.toLowerCase();
+        return findAll().stream()
+                .filter(g -> g.getTitle().toLowerCase().contains(q)
+                        || g.getStudio().getName().toLowerCase().contains(q))
+                .toList();
+    }
 }
