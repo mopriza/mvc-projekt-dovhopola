@@ -22,8 +22,13 @@ public class GameController extends HttpServlet {
 
     @Override
     public void init() {
-        games = (GameRepository) getServletContext().getAttribute("gameRepo");
-        studios = (StudioRepository) getServletContext().getAttribute("studioRepo");
+        var ctx = getServletContext();
+        var names = ctx.getAttributeNames();
+        while (names.hasMoreElements()) {
+            Object attr = ctx.getAttribute(names.nextElement());
+            if (attr instanceof GameRepository gr) games = gr;
+            if (attr instanceof StudioRepository sr) studios = sr;
+        }
     }
 
     @Override
