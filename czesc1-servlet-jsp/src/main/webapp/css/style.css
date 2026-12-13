@@ -148,3 +148,7 @@ footer {
     padding: 20px;
     font-size: 0.9rem;
 }
+.ok { color: #2e7d32; font-weight: bold; }
+.no { color: #b65233; }
+form.inline { display: inline; }
+form.inline button { padding: 2px 8px; }

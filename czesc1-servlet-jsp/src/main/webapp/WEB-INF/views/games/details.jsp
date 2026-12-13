@@ -1,10 +1,20 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ include file="/WEB-INF/views/fragments/header.jspf" %>
 
-<h2>${game.title}</h2>
-<p>Producent / Studio: <strong>${game.studio.name}</strong></p>
-<p>Rok wydania: <strong>${game.year}</strong></p>
-<p>Status: <strong>${game.available ? 'dostępna w katalogu' : 'niedostępna'}</strong></p>
-<p><a href="${pageContext.request.contextPath}/games">← Powrót do listy gier</a></p>
+<h2><c:out value="${game.title}"/></h2>
+<p>Studio: <c:out value="${game.studio.name}"/></p>
+<p>Rok wydania: <c:out value="${game.year}"/></p>
+<p>Status:
+    <c:choose>
+        <c:when test="${game.available}">dostępna</c:when>
+        <c:otherwise>niedostępna</c:otherwise>
+    </c:choose>
+</p>
+
+<c:url var="editUrl" value="/games/edit">
+    <c:param name="id" value="${game.id}"/>
+</c:url>
+<a href="${editUrl}">Edytuj</a> | <a href="<c:url value='/games'/>">Powrót do listy</a>
 
 <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>
